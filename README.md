@@ -1,54 +1,119 @@
 # HYBRID HABITS
 
-**Entrenar. Alimentarse. Descansar. Repetir.**
+**Entrenamiento, alimentación, descanso y tiempo. Una rutina, un solo lugar.**
 
-Una aplicación web móvil diseñada para organizar los hábitos que acompañan una rutina de entrenamiento.
+HYBRID HABITS es una aplicación web personal, diseñada para pantallas móviles, que reúne cuatro herramientas para organizar y registrar hábitos relacionados con la actividad física. Es un proyecto de **diseño de producto y desarrollo frontend**, construido con HTML, CSS y JavaScript sin frameworks.
 
-## El punto de partida
+**[Ver la aplicación](https://epedauga.github.io/hybrid-habits/)** · **[Explorar el código](https://github.com/epedauga/hybrid-habits)**
 
-Mantener una rutina no depende únicamente de entrenar.
+> La demo utiliza la dirección habitual de GitHub Pages. El enlace funcionará cuando Pages esté habilitado y publicado para este repositorio.
 
-También implica organizar las actividades, prestar atención a la alimentación, descansar y encontrar tiempo para cumplir con lo planificado.
+## El problema
 
-El problema aparece cuando cada aspecto de esa rutina se gestiona por separado.
+Una rutina no se reduce a completar un entrenamiento. También incluye planificar, organizar la alimentación, registrar el descanso y administrar el tiempo de cada sesión. Cuando estas tareas están dispersas, resulta más difícil mantener una visión clara de lo que se hizo y lo que falta.
 
-**HYBRID HABITS nace de una idea sencilla: reunir esos hábitos en un mismo lugar.**
+## La idea
 
-## La propuesta
+**Reunir lo cotidiano en una interfaz pequeña y directa.** HYBRID HABITS busca reducir los pasos entre consultar una actividad y registrarla. En lugar de ofrecer un panel complejo, prioriza cuatro secciones accesibles desde una navegación inferior.
 
-Una experiencia enfocada en lo esencial, diseñada para consultar y registrar actividades cotidianas sin añadir complejidad innecesaria.
+## Qué permite hacer
 
-La aplicación reúne cuatro herramientas:
+| Módulo | Funcionalidad actual |
+| --- | --- |
+| **Workout** | Consultar rutinas semanales, alternar entre modalidades de planificación y registrar ejercicios. |
+| **Nutrition** | Consultar dos planes de alimentación incluidos en la aplicación y alternar entre ellos. |
+| **Sleep** | Registrar información de descanso y consultar el historial almacenado localmente. |
+| **Timer** | Configurar intervalos de trabajo y descanso, utilizar una cuenta regresiva y recibir señales de audio durante el uso activo. |
 
-- **Workout:** organización y seguimiento de entrenamientos.
-- **Nutrition:** consulta y registro de hábitos alimentarios.
-- **Sleep:** seguimiento del descanso.
-- **Timer:** temporizador configurable para sesiones de intervalos.
+## Decisiones de diseño
 
-Cada módulo cumple una función específica, pero todos forman parte de una misma rutina.
+- **Interfaz exclusivamente móvil:** el contenido mantiene un ancho máximo de **480 px**, también al abrirse en escritorio.
+- **Navegación inferior:** acceso directo a los cuatro módulos principales.
+- **Jerarquía visual:** tarjetas, indicadores de estado y colores por módulo para facilitar la lectura.
+- **Enfoque funcional:** la interfaz prioriza las acciones de consulta y registro frente a elementos decorativos.
 
-## Diseñada para el uso diario
+<!-- Captura pendiente: agregá una imagen real del proyecto cuando esté lista.
+     Ejemplo: ![Pantalla principal de HYBRID HABITS](assets/preview.png) -->
 
-HYBRID HABITS sigue un enfoque *mobile-first*, con una interfaz oscura, navegación inferior y acceso directo a sus funcionalidades principales.
+## Stack tecnológico
 
-El objetivo es que la tecnología acompañe la actividad, sin convertirse en una distracción.
+| Tecnología | Uso en el proyecto |
+| --- | --- |
+| **HTML5** | Estructura y controles de la interfaz. |
+| **CSS3** | Diseño visual, variables de estilo y componentes. |
+| **JavaScript** | Navegación, renderizado, registros y lógica del temporizador. |
+| **localStorage / sessionStorage** | Persistencia de registros, preferencias y estado de navegación. |
+| **BroadcastChannel** | Comunicación entre pestañas compatibles del mismo origen. |
+| **Web Audio API / Speech Synthesis API** | Señales sonoras e indicaciones por voz. |
+| **SVG** | Iconografía de la interfaz. |
 
-## Desarrollo
+La tipografía **Sora** se carga mediante Google Fonts.
 
-El proyecto está construido con HTML, CSS y JavaScript, sin frameworks.
+## Organización del código
 
-Utiliza almacenamiento local del navegador para conservar determinados registros y configuraciones.
+```text
+hybrid-habits/
+├── index.html
+├── css/
+│   ├── tokens.css
+│   ├── styles.css
+│   └── components/
+│       └── quick-cards.css
+├── js/
+│   ├── app.js
+│   ├── core/
+│   │   ├── audio.js
+│   │   └── workout.js
+│   ├── data/
+│   │   └── plans.js
+│   └── modules/
+│       ├── timer.js
+│       └── views.js
+├── .gitignore
+└── README.md
+```
 
-Esta primera versión prioriza una estructura sencilla, una experiencia móvil consistente y una base que pueda evolucionar progresivamente.
+La separación distingue **datos**, **lógica de entrenamiento y audio**, **temporizador**, **renderizado** e **inicialización de la aplicación**. Los archivos JavaScript se cargan como scripts clásicos mediante `defer`, en un orden definido desde `index.html`; **no utilizan módulos ES**. El proyecto no necesita compilación ni instalación de paquetes.
 
-## Estado del proyecto
+## Ejecutar localmente
 
-**En desarrollo continuo.**
+1. Descargá o cloná el repositorio.
+2. Abrí la carpeta del proyecto en VS Code.
+3. Iniciá un servidor HTTP local desde esa carpeta. Por ejemplo, si tenés Python instalado:
 
-HYBRID HABITS es un proyecto personal de diseño y desarrollo web. Su evolución está enfocada en mejorar la experiencia de usuario, la persistencia de datos y la integración entre módulos.
+   ```bash
+   python -m http.server 8000
+   ```
 
-## Filosofía
+4. Abrí `http://localhost:8000` en el navegador.
 
-**La constancia se construye con pequeñas acciones repetidas.**
+También podés utilizar una extensión de servidor local en VS Code. No se requieren dependencias de Node.js.
 
-HYBRID HABITS busca hacer que esas acciones sean más fáciles de organizar y registrar.
+## Datos y privacidad
+
+Los registros y preferencias se guardan **en el navegador del dispositivo**. No existe una cuenta de usuario, un backend ni sincronización en la nube. Borrar los datos del sitio o cambiar de navegador puede hacer que se pierda el historial.
+
+Los planes de entrenamiento y alimentación incluidos son contenido predefinido del proyecto; **no constituyen recomendaciones personalizadas**.
+
+## Estado y próximos pasos
+
+**Prototipo funcional en evolución.** La estructura original fue separada en archivos HTML, CSS y JavaScript para facilitar el mantenimiento. No hay una suite de pruebas automatizadas documentada.
+
+Próximas mejoras que se están considerando, **no implementadas todavía**:
+
+- Mejorar la precisión y recuperación del temporizador al regresar desde segundo plano.
+- Revisar la persistencia de entrenamientos por fecha y el historial de actividad.
+- Unificar componentes y estados visuales entre módulos.
+- Evaluar una experiencia instalable como PWA.
+
+**Limitación conocida:** los navegadores móviles pueden suspender JavaScript y audio cuando la página está en segundo plano o el dispositivo está bloqueado. No se garantiza que las alertas del temporizador se reproduzcan en esas condiciones.
+
+## Sobre el proyecto
+
+HYBRID HABITS explora cómo integrar **criterio de UX/UI y desarrollo frontend** en una herramienta de uso cotidiano: definir un alcance claro, diseñar una navegación comprensible y organizar una base de código que pueda evolucionar sin incorporar complejidad prematura.
+
+---
+
+**Proyecto personal · Diseño de producto + Frontend**
+
+> **Licencia:** no se declara una licencia de reutilización en este README. Si decidís publicar una licencia, añadí el archivo `LICENSE` correspondiente y actualizá esta sección.
