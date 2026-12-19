@@ -21,7 +21,7 @@ let preCountdownTimer = null;
 function saveTimerCfg(){ localStorage.setItem(TIMER_KEY, JSON.stringify(timerCfg)); }
 function fmt(s){ const m=Math.floor(s/60); const sec=s%60; return `${pad2(m)}:${pad2(sec)}`; }
 // The clock uses wall time, not the number of interval callbacks. Mobile browsers
-// may suspend callbacks while the screen is locked or another app is foregrounded.
+// may suspend callbacks while the screen is locked or another app is foregrounded
 const TIMER_SESSION_KEY = 'hybrid-habits-timer-session-v1';
 let phaseDeadline = null;
 
