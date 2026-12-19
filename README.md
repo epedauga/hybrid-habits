@@ -1,55 +1,52 @@
 # HYBRID HABITS
 
-**Entrenamiento, alimentación, descanso y tiempo. Una rutina, un solo lugar.**
+**Una rutina no es solo entrenar.**
 
-HYBRID HABITS es una aplicación web personal, diseñada para pantallas móviles, que reúne cuatro herramientas para organizar y registrar hábitos relacionados con la actividad física. Es un proyecto de **diseño de producto y desarrollo frontend**, construido con HTML, CSS y JavaScript sin frameworks.
+HYBRID HABITS es una aplicación web de uso personal que reúne entrenamiento, alimentación, descanso y un temporizador de intervalos en una sola experiencia móvil. Es un proyecto de **diseño UX/UI y desarrollo frontend**: una forma de explorar cómo convertir una rutina cotidiana en una interfaz clara, rápida de consultar y fácil de mantener.
 
-**[Ver la aplicación](https://epedauga.github.io/hybrid-habits/)** · **[Explorar el código](https://github.com/epedauga/hybrid-habits)**
+> **La idea:** menos tiempo organizando herramientas; más claridad sobre lo que toca hacer.
 
-> La demo utiliza la dirección habitual de GitHub Pages. El enlace funcionará cuando Pages esté habilitado y publicado para este repositorio.
+## El desafío
 
-## El problema
+Una rutina combina tareas distintas: seguir un plan de entrenamiento, consultar pautas de alimentación, registrar el descanso y controlar los tiempos de una sesión. Gestionarlas por separado fragmenta la experiencia.
 
-Una rutina no se reduce a completar un entrenamiento. También incluye planificar, organizar la alimentación, registrar el descanso y administrar el tiempo de cada sesión. Cuando estas tareas están dispersas, resulta más difícil mantener una visión clara de lo que se hizo y lo que falta.
+El desafío de diseño fue reunir esas necesidades **sin convertir la aplicación en un panel sobrecargado**. La solución propone cuatro módulos con navegación inferior, una jerarquía visual consistente y acciones directas.
 
-## La idea
+## La solución
 
-**Reunir lo cotidiano en una interfaz pequeña y directa.** HYBRID HABITS busca reducir los pasos entre consultar una actividad y registrarla. En lugar de ofrecer un panel complejo, prioriza cuatro secciones accesibles desde una navegación inferior.
-
-## Qué permite hacer
-
-| Módulo | Funcionalidad actual |
+| Módulo | Qué resuelve |
 | --- | --- |
-| **Workout** | Consultar rutinas semanales, alternar entre modalidades de planificación y registrar ejercicios. |
-| **Nutrition** | Consultar dos planes de alimentación incluidos en la aplicación y alternar entre ellos. |
-| **Sleep** | Registrar información de descanso y consultar el historial almacenado localmente. |
-| **Timer** | Configurar intervalos de trabajo y descanso, utilizar una cuenta regresiva y recibir señales de audio durante el uso activo. |
+| **Workout** | Consultar rutinas semanales, cambiar entre opciones de planificación y marcar ejercicios. |
+| **Nutrition** | Consultar y alternar entre dos planes de alimentación predefinidos. |
+| **Sleep** | Registrar el descanso y revisar la información guardada localmente. |
+| **Timer** | Configurar intervalos de actividad y descanso con cuenta regresiva y señales de audio durante el uso activo. |
 
-## Decisiones de diseño
+Los cuatro módulos comparten una misma interfaz, pero cada uno tiene una función concreta. La aplicación no busca sustituir herramientas especializadas ni ofrecer asesoramiento personalizado.
 
-- **Interfaz exclusivamente móvil:** el contenido mantiene un ancho máximo de **480 px**, también al abrirse en escritorio.
-- **Navegación inferior:** acceso directo a los cuatro módulos principales.
-- **Jerarquía visual:** tarjetas, indicadores de estado y colores por módulo para facilitar la lectura.
-- **Enfoque funcional:** la interfaz prioriza las acciones de consulta y registro frente a elementos decorativos.
+## Decisiones de UX/UI
 
-<!-- Captura pendiente: agregá una imagen real del proyecto cuando esté lista.
-     Ejemplo: ![Pantalla principal de HYBRID HABITS](assets/preview.png) -->
+- **Mobile-only:** interfaz con ancho máximo de **480 px**, incluso en escritorio. La prioridad es el uso desde el teléfono.
+- **Navegación persistente:** acceso a los cuatro módulos desde la barra inferior.
+- **Jerarquía visual:** tarjetas, etiquetas y estados para facilitar la lectura rápida.
+- **Identidad consistente:** tema oscuro, tipografía Sora e iconografía SVG.
+- **Interacciones directas:** consultar, seleccionar y registrar sin recorridos innecesarios.
 
-## Stack tecnológico
+El diseño sigue evolucionando: la consistencia de componentes, los estados de interacción y la accesibilidad forman parte del trabajo pendiente.
 
-| Tecnología | Uso en el proyecto |
-| --- | --- |
-| **HTML5** | Estructura y controles de la interfaz. |
-| **CSS3** | Diseño visual, variables de estilo y componentes. |
-| **JavaScript** | Navegación, renderizado, registros y lógica del temporizador. |
-| **localStorage / sessionStorage** | Persistencia de registros, preferencias y estado de navegación. |
-| **BroadcastChannel** | Comunicación entre pestañas compatibles del mismo origen. |
-| **Web Audio API / Speech Synthesis API** | Señales sonoras e indicaciones por voz. |
-| **SVG** | Iconografía de la interfaz. |
+## Implementación técnica
 
-La tipografía **Sora** se carga mediante Google Fonts.
+**Stack:** HTML5, CSS3 y JavaScript sin frameworks ni proceso de compilación.
 
-## Organización del código
+La aplicación utiliza:
+
+- **`localStorage` y `sessionStorage`** para conservar registros, preferencias y determinados estados de uso.
+- **`BroadcastChannel`** para comunicar cambios entre pestañas compatibles del mismo origen.
+- **Web Audio API y Speech Synthesis API** para las señales del temporizador.
+- **SVG** para los íconos de la interfaz.
+
+La separación de archivos busca que los datos, la lógica y la presentación puedan modificarse sin intervenir en un único archivo monolítico.
+
+### Estructura del proyecto
 
 ```text
 hybrid-habits/
@@ -73,47 +70,50 @@ hybrid-habits/
 └── README.md
 ```
 
-La separación distingue **datos**, **lógica de entrenamiento y audio**, **temporizador**, **renderizado** e **inicialización de la aplicación**. Los archivos JavaScript se cargan como scripts clásicos mediante `defer`, en un orden definido desde `index.html`; **no utilizan módulos ES**. El proyecto no necesita compilación ni instalación de paquetes.
+- **`app.js`** coordina la inicialización y el comportamiento general.
+- **`core/`** contiene lógica reutilizable de entrenamiento y audio.
+- **`data/`** reúne los planes predefinidos.
+- **`modules/`** agrupa el temporizador y el renderizado de las vistas.
+- **`css/`** separa las variables visuales, los estilos generales y los componentes específicos.
 
-## Ejecutar localmente
+Los scripts se cargan mediante `defer` en un orden definido desde `index.html`. **No se utilizan módulos ES** ni dependencias de Node.js.
 
-1. Descargá o cloná el repositorio.
-2. Abrí la carpeta del proyecto en VS Code.
-3. Iniciá un servidor HTTP local desde esa carpeta. Por ejemplo, si tenés Python instalado:
+## Ejecutar el proyecto
+
+1. Descargá el repositorio y abrí la carpeta en VS Code.
+2. Iniciá un servidor local desde la carpeta del proyecto. Si tenés Python instalado, podés ejecutar:
 
    ```bash
    python -m http.server 8000
    ```
 
-4. Abrí `http://localhost:8000` en el navegador.
+3. Abrí `http://localhost:8000` en el navegador.
 
-También podés utilizar una extensión de servidor local en VS Code. No se requieren dependencias de Node.js.
+También podés usar una extensión de servidor local de VS Code. No hay instalación de paquetes ni etapa de build.
 
-## Datos y privacidad
+## Alcance y limitaciones
 
-Los registros y preferencias se guardan **en el navegador del dispositivo**. No existe una cuenta de usuario, un backend ni sincronización en la nube. Borrar los datos del sitio o cambiar de navegador puede hacer que se pierda el historial.
+Esta versión es un **prototipo funcional en evolución**. Los datos se guardan en el navegador: no hay cuentas, backend ni sincronización entre dispositivos. Borrar los datos del sitio puede eliminar el historial.
 
-Los planes de entrenamiento y alimentación incluidos son contenido predefinido del proyecto; **no constituyen recomendaciones personalizadas**.
+El temporizador depende de las restricciones del navegador móvil. **No se garantiza la reproducción de alertas con el teléfono bloqueado o la página en segundo plano.** Tampoco hay una suite de pruebas automatizadas documentada.
 
-## Estado y próximos pasos
+Los planes incluidos son contenido predefinido de la aplicación y no representan recomendaciones individuales de entrenamiento o alimentación.
 
-**Prototipo funcional en evolución.** La estructura original fue separada en archivos HTML, CSS y JavaScript para facilitar el mantenimiento. No hay una suite de pruebas automatizadas documentada.
+## Próximas iteraciones
 
-Próximas mejoras que se están considerando, **no implementadas todavía**:
+1. Mejorar la precisión del temporizador y la recuperación de sesiones al volver a la aplicación.
+2. Revisar el registro de entrenamientos por fecha y el historial de actividad.
+3. Unificar componentes, estados y criterios de accesibilidad.
+4. Evaluar una versión instalable como PWA.
 
-- Mejorar la precisión y recuperación del temporizador al regresar desde segundo plano.
-- Revisar la persistencia de entrenamientos por fecha y el historial de actividad.
-- Unificar componentes y estados visuales entre módulos.
-- Evaluar una experiencia instalable como PWA.
+Estas mejoras son **objetivos futuros**, no funcionalidades implementadas.
 
-**Limitación conocida:** los navegadores móviles pueden suspender JavaScript y audio cuando la página está en segundo plano o el dispositivo está bloqueado. No se garantiza que las alertas del temporizador se reproduzcan en esas condiciones.
+## Qué demuestra este proyecto
 
-## Sobre el proyecto
+HYBRID HABITS es un ejercicio de **pensamiento de producto llevado a código**: delimitar un problema, diseñar una experiencia enfocada, implementar interacciones reales y reconocer qué decisiones deben revisarse en la siguiente iteración.
 
-HYBRID HABITS explora cómo integrar **criterio de UX/UI y desarrollo frontend** en una herramienta de uso cotidiano: definir un alcance claro, diseñar una navegación comprensible y organizar una base de código que pueda evolucionar sin incorporar complejidad prematura.
+**Diseño de producto · UX/UI · Frontend**
 
 ---
 
-**Proyecto personal · Diseño de producto + Frontend**
-
-> **Licencia:** no se declara una licencia de reutilización en este README. Si decidís publicar una licencia, añadí el archivo `LICENSE` correspondiente y actualizá esta sección.
+*Proyecto personal en desarrollo. No se incluye una licencia de reutilización declarada.*
