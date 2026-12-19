@@ -1,0 +1,14 @@
+:root {
+    --bg:#08080a; --surface:#101014; --surface-2:#17171c; --surface-3:#1e1e24;
+    --border:#232329; --border-soft:rgba(255,255,255,0.05);
+    --accent:#ec4899; --accent-bright:#f472b6; --accent-soft:rgba(236,72,153,0.12);
+    --accent-glow:rgba(236,72,153,0.25); --accent-gradient:linear-gradient(145deg,#ec4899,#be185d);
+    --red:#ff3b30; --red-soft:rgba(255,59,48,0.15);
+    --text:#f7f7f8; --muted:#8e8e97; --muted-2:#5a5a63;
+    --radius-lg:20px; --radius:16px; --radius-sm:12px;
+    --font:"Sora",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  }
+  body.mode-nutrition { --accent:#10b981; --accent-bright:#34d399; --accent-soft:rgba(16,185,129,0.12); --accent-glow:rgba(16,185,129,0.25); --accent-gradient:linear-gradient(145deg,#10b981,#047857); }
+  body.mode-nutrition.mode-economy { --accent:#f59e0b; --accent-bright:#fbbf24; --accent-soft:rgba(245,158,11,0.12); --accent-glow:rgba(245,158,11,0.25); --accent-gradient:linear-gradient(145deg,#f59e0b,#b45309); }
+  body.mode-sleep { --accent:#8b5cf6; --accent-bright:#a78bfa; --accent-soft:rgba(139,92,246,0.12); --accent-glow:rgba(139,92,246,0.25); --accent-gradient:linear-gradient(145deg,#8b5cf6,#6d28d9); }
+  body.mode-timer { --accent:#06b6d4; --accent-bright:#22d3ee; --accent-soft:rgba(6,182,212,0.12); --accent-glow:rgba(6,182,212,0.25); --accent-gradient:linear-gradient(145deg,#06b6d4,#0e7490); }
