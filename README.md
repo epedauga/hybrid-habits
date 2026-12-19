@@ -1,50 +1,54 @@
 # HYBRID HABITS
 
-Aplicación web personal diseñada para uso móvil, con un ancho máximo de 480 px incluso en escritorio.
+**Entrenar. Alimentarse. Descansar. Repetir.**
 
-## Funcionalidades
+Una aplicación web móvil diseñada para organizar los hábitos que acompañan una rutina de entrenamiento.
 
-- Rutina semanal con distintos planes y registro de ejercicios.
-- Consulta de dos planes de alimentación incluidos en el proyecto.
-- Registro local de sueño e historial.
-- Temporizador de intervalos y cuenta regresiva con audio.
+## El punto de partida
 
-## Tecnologías
+Mantener una rutina no depende únicamente de entrenar.
 
-HTML5, CSS3 y JavaScript sin frameworks. Usa almacenamiento del navegador (`localStorage` y `sessionStorage`), SVG, Web Audio API, Speech Synthesis API y BroadcastChannel. La fuente Sora se solicita a Google Fonts.
+También implica organizar las actividades, prestar atención a la alimentación, descansar y encontrar tiempo para cumplir con lo planificado.
 
-## Ejecutar
+El problema aparece cuando cada aspecto de esa rutina se gestiona por separado.
 
-Podés abrir `index.html` directamente en un navegador moderno o servir el directorio con un servidor HTTP local:
+**HYBRID HABITS nace de una idea sencilla: reunir esos hábitos en un mismo lugar.**
 
-```bash
-python -m http.server 8000
-```
+## La propuesta
 
-Luego abrir `http://localhost:8000`.
+Una experiencia enfocada en lo esencial, diseñada para consultar y registrar actividades cotidianas sin añadir complejidad innecesaria.
 
-## Estructura
+La aplicación reúne cuatro herramientas:
 
-```text
-index.html
-css/
-  tokens.css      # Variables visuales y temas
-  styles.css      # Estilos de la interfaz
-js/
-  data/plans.js   # Rutinas y planes de alimentación
-  core/workout.js # Planes de entrenamiento, fechas y almacenamiento
-  core/audio.js   # Alertas de audio y voz
-  modules/timer.js # Estado y lógica del temporizador
-  modules/views.js # Renderizado de las pantallas
-  app.js          # Navegación, eventos y arranque
-```
+- **Workout:** organización y seguimiento de entrenamientos.
+- **Nutrition:** consulta y registro de hábitos alimentarios.
+- **Sleep:** seguimiento del descanso.
+- **Timer:** temporizador configurable para sesiones de intervalos.
 
-Los scripts se cargan en orden y comparten el ámbito global del navegador para conservar la compatibilidad con los eventos del HTML original. No se requiere compilación.
+Cada módulo cumple una función específica, pero todos forman parte de una misma rutina.
 
-## Datos y privacidad
+## Diseñada para el uso diario
 
-Los registros quedan en el almacenamiento local del navegador: no se sincronizan entre dispositivos. Limpiar los datos del sitio puede eliminar el historial. Antes de publicar un repositorio público, revisá que los planes y las rutinas incluidos no contengan información personal que prefieras mantener privada.
+HYBRID HABITS sigue un enfoque *mobile-first*, con una interfaz oscura, navegación inferior y acceso directo a sus funcionalidades principales.
 
-## Estado
+El objetivo es que la tecnología acompañe la actividad, sin convertirse en una distracción.
 
-Refactor estructural del prototipo original. Se preservó la lógica existente; aún no se dispone de pruebas automatizadas.
+## Desarrollo
+
+El proyecto está construido con HTML, CSS y JavaScript, sin frameworks.
+
+Utiliza almacenamiento local del navegador para conservar determinados registros y configuraciones.
+
+Esta primera versión prioriza una estructura sencilla, una experiencia móvil consistente y una base que pueda evolucionar progresivamente.
+
+## Estado del proyecto
+
+**En desarrollo continuo.**
+
+HYBRID HABITS es un proyecto personal de diseño y desarrollo web. Su evolución está enfocada en mejorar la experiencia de usuario, la persistencia de datos y la integración entre módulos.
+
+## Filosofía
+
+**La constancia se construye con pequeñas acciones repetidas.**
+
+HYBRID HABITS busca hacer que esas acciones sean más fáciles de organizar y registrar.
